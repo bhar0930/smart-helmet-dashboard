@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Helmet Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🚑 Smart Helmet Dashboard</h1>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Status</h2>
+    <p id="status" class="safe">SAFE</p>
+  </div>
+
+  <div class="card">
+    <h2>Live Location</h2>
+    <p id="coords">11.0168, 76.9558</p>
+
+    <iframe
+      id="map"
+      src="https://maps.google.com/maps?q=11.0168,76.9558&z=15&output=embed">
+    </iframe>
+  </div>
+
+  <div class="card">
+    <h2>Battery</h2>
+    <p id="battery">85%</p>
+  </div>
+
+  <div class="card">
+    <h2>Sensor Data</h2>
+    <p>Vibration: <span id="vibration">0.20g</span></p>
+    <p>Sound: <span id="sound">40 dB</span></p>
+  </div>
+
+  <div class="card">
+    <h2>Device Status</h2>
+    <p id="device">ONLINE</p>
+    <p id="time">Last update: --</p>
+  </div>
+
+  <div class="card">
+    <h2>Emergency</h2>
+    <button onclick="sendAlert()">🚨 Send Alert</button>
+    <button onclick="manualSOS()">🆘 SOS</button>
+  </div>
+
+  <div class="card">
+    <h2>Incident History</h2>
+    <ul id="history"></ul>
+  </div>
+
+</div>
+
+<!-- Alarm Sound -->
+<audio id="alarm" src="https://www.soundjay.com/button/beep-02.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
